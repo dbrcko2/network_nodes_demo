@@ -16,5 +16,15 @@ public class NodeRepository {
     public List<Node> findAll() {
         return nodes;
     }
+
+    public Node findById(Long id) {
+        for (Node node : nodes) {
+            if (node.getId().equals(id)) {
+                return node;
+            }
+        }
+        return null; // ako nije pronađen
+    }
+
 }
 
