@@ -23,15 +23,15 @@ public class NodeController {
     }
 
     @GetMapping("/{id}")
-    public Node getNodeById(@PathVariable Long id) {
-        return repository.findById(id);
-       // Node node = repository.findById(id);
+    public Node getNodeById(@PathVariable Long id) throws ResponseStatusException {
+        //return repository.findById(id);
+        Node node = repository.findById(id);
 
-//        if (node == null) {
-//            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Node not found");
-//        }
+        if (node == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Node not found");
+        }
 
-        //return node;
+        return node;
     }
 
 }
