@@ -14,6 +14,8 @@ public class Node {
         this.location = location;
     }
 
+    public Node() {}
+
     // Getteri i setteri
 
     public Long getId() {
